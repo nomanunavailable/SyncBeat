@@ -119,10 +119,11 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)applyPB()}
 setInterval(()=>{if(ready&&!dragging&&!inAd()&&player.getDuration&&player.getDuration()>0)$('seek').value=player.getCurrentTime()/player.getDuration()*1000},500);
 setInterval(()=>{                                        // drift correction every 2s
   if(!ready||!pb||!pb.videoId)return;
-  const ad=inAd();$('adNote').textContent=ad?'Ad playing on your device. Sync resumes after it.':'';
+  const ad=inAd();$('adNote').textContent=ad?'Ad playing on your device. Tap the video to use YouTube’s Skip ad button when it appears. Sync resumes after the ad.':'';
   if(ad)return;
   const st=player.getPlayerState();
   if(!pb.isPlaying){if(st===1)player.pauseVideo();return}
+  if(st===2){player.playVideo();return}                  // undo a local pause so the room stays in sync
   if(st!==1)return;                                      // skip while buffering
   const exp=expected();if(Math.abs(player.getCurrentTime()-exp)>1.5){lock=true;setTimeout(()=>lock=false,1000);player.seekTo(exp,true)}
 },2000);
