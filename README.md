@@ -1,12 +1,11 @@
 # SyncBeat
 
-Synced YouTube / YouTube Music listening rooms. Static files only, so it runs on GitHub Pages.
+Synced YouTube / YouTube Music listening rooms with host-only playback control. Static files only, so it runs on GitHub Pages.
 
 ## 1. Firebase
-1. Create a project at https://console.firebase.google.com.
-2. Build > Realtime Database > Create database (any region, locked mode).
-3. Project settings > Your apps > add a Web app, then copy its config into `config.js`. Make sure `databaseURL` is set.
-4. Realtime Database > Rules, paste this and publish:
+1. Create a project and a Realtime Database (locked mode). Copy the web app config into `config.js`.
+2. **Authentication > Get started > Sign-in method > Anonymous > Enable.** The app signs everyone in anonymously so the host can be verified.
+3. Realtime Database > Rules, paste this and publish:
 
 ```json
 {
@@ -14,18 +13,28 @@ Synced YouTube / YouTube Music listening rooms. Static files only, so it runs on
     ".read": false,
     ".write": false,
     "rooms": {
-      "$room": { ".read": true, ".write": true }
+      "$room": {
+        ".read": true,
+        "host": { ".write": "auth != null && (!data.exists() || root.child('rooms/'+$room+'/hostId').val() === auth.uid)" },
+        "hostId": { ".write": "auth != null && (!data.exists() || data.val() === auth.uid)" },
+        "createdAt": { ".write": "auth != null && !data.exists()" },
+        "playback": { ".write": "auth != null && root.child('rooms/'+$room+'/hostId').val() === auth.uid" },
+        "queue": { "$k": { ".write": "auth != null && (!data.exists() || root.child('rooms/'+$room+'/hostId').val() === auth.uid)" } },
+        "members": { "$u": { ".write": "auth != null && $u === auth.uid" } },
+        "messages": { "$k": { ".write": "auth != null && !data.exists()" } }
+      }
     }
   }
 }
 ```
-Rooms can only be read by their exact code, so nobody can list or scrape all rooms. Anyone who knows a code can read and write that room.
+Only the host can change playback, remove queue items or hand over the host role. Anyone in the room can add songs and chat. Rooms are readable only by exact code.
 
 ## 2. YouTube API key (optional)
-Pasted YouTube / YT Music links work with no key. For search, create a YouTube Data API v3 key in Google Cloud Console, then under Application restrictions choose HTTP referrers and add `https://YOURUSERNAME.github.io/*`. Visitors can also enter their own key under API setup (stored in their browser). Set `defaultYouTubeKey` in `config.js` only if you accept the shared quota.
+Pasted links work without a key. For search, create a YouTube Data API v3 key, restrict it to `https://YOURUSERNAME.github.io/*` and to YouTube Data API v3, and set `defaultYouTubeKey` in `config.js`.
 
 ## 3. Deploy
-1. Create a public repo (for example `syncbeat`).
-2. Upload `index.html`, `style.css`, `config.js`, `app.js`, `README.md`.
-3. Settings > Pages > Deploy from a branch > `main` / root > Save.
-4. Open `https://YOURUSERNAME.github.io/syncbeat/` in about a minute.
+Upload the files to a public repo, then Settings > Pages > Deploy from a branch > `main` / root.
+
+## Notes
+- Ads come from YouTube and cannot be removed. While an ad plays on a device, sync pauses there and resumes after it; the Resync button forces a re-sync.
+- The player stays visible at 220x220 because YouTube requires it.

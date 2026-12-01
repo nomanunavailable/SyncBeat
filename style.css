@@ -32,3 +32,8 @@ button{cursor:pointer}button:hover{background:rgba(255,255,255,.16)}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#241c40;border:1px solid var(--line);padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:.25s;z-index:9}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* v2: compact player (YouTube requires at least 200x200 visible), host controls */
+.frame{aspect-ratio:auto;width:220px;height:220px;min-height:0;margin:0 auto}
+.controls{flex-wrap:wrap}#seek{flex:1 1 100%;order:5}
+button:disabled{opacity:.4;cursor:not-allowed}
+.members span.host{border-color:var(--accent)}.members span[data-u]{cursor:default}
