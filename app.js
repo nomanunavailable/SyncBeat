@@ -28,13 +28,13 @@ $('btnCreate').onclick=async()=>{
   if(!getNick()||!await needAuth())return;
   try{let c;do{c=genCode()}while((await get(ref(db,`rooms/${c}/host`))).exists());
     await update(ref(db),{[`rooms/${c}/hostId`]:uid,[`rooms/${c}/host`]:nick,[`rooms/${c}/createdAt`]:serverTimestamp()});enter(c)}
-  catch(e){toast('Could not create room. Check config.js and database rules.')}
+  catch(e){toast('Create failed: '+(e.code||e.message))}
 };
 $('btnJoin').onclick=async()=>{
   if(!getNick()||!await needAuth())return;const c=$('code').value.trim().toUpperCase();
   if(c.length!==6)return toast('Room codes have 6 characters');
   try{(await get(ref(db,`rooms/${c}/host`))).exists()?enter(c):toast('Room '+c+' does not exist')}
-  catch(e){toast('Could not reach the database. Check config.js and rules.')}
+  catch(e){toast('Join failed: '+(e.code||e.message))}
 };
 
 // ---------- Room ----------
