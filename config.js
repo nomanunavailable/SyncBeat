@@ -10,4 +10,4 @@ export const firebaseConfig = {
   measurementId: "G-TMXWC3E5DQ"
 };
 // Optional shared YouTube Data API v3 key. Leave empty to make visitors use pasted links or their own key.
-export const defaultYouTubeKey = "";
+export const defaultYouTubeKey = "AIzaSyBxcd37HWlM5QIakiXxAPamNMhU7atHdyc";
