@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SyncBeat</title><link rel="stylesheet" href="style.css">
+</head><body>
+<header><h1>SyncBeat</h1><button id="btnSettings" class="ghost">API setup</button></header>
+<main>
+<section id="landing" class="card">
+  <h2>Listen together, in sync</h2>
+  <p class="muted">Pick a nickname, then start a room or join a friend’s.</p>
+  <input id="nick" placeholder="Your nickname" maxlength="20" autocomplete="off">
+  <button id="btnCreate" class="primary">Create room</button>
+  <div class="row"><input id="code" placeholder="Room code" maxlength="6" autocomplete="off"><button id="btnJoin">Join room</button></div>
+</section>
+<section id="room" hidden>
+  <div class="top"><b>Room <span id="roomCode"></span></b><button id="btnInvite" class="ghost">Copy invite link</button><span id="members" class="members"></span></div>
+  <div class="grid">
+    <div class="card">
+      <div class="frame"><div id="player"></div><div id="overlay" hidden><button id="btnUnlock" class="primary">Tap to sync audio</button></div></div>
+      <div id="nowTitle" class="title">Nothing playing</div><div id="status" class="muted"></div>
+      <div class="controls"><button id="btnPlay" aria-label="Play or pause">▶</button><button id="btnNext" aria-label="Next track">⏭</button>
+      <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Timeline"><input id="vol" type="range" min="0" max="100" value="80" aria-label="Volume"></div>
+    </div>
+    <div class="card">
+      <form id="searchForm"><input id="q" placeholder="Search or paste a YouTube / YT Music link"><button class="primary">Search</button></form>
+      <div id="results"></div><h3>Queue</h3><div id="queue"><p class="muted">Queue is empty. Add a song above.</p></div>
+    </div>
+    <div class="card chat">
+      <div id="msgs"></div>
+      <div class="emojis"><button data-e="🔥">🔥</button><button data-e="❤️">❤️</button><button data-e="🎵">🎵</button><button data-e="😂">😂</button></div>
+      <form id="chatForm"><input id="msg" placeholder="Message" autocomplete="off"><button>Send</button></form>
+    </div>
+  </div>
+</section>
+</main>
+<div id="settings" class="modal" hidden><div class="card">
+  <h3>YouTube API key</h3>
+  <p class="muted">Optional. Pasted links work without a key. Add your own YouTube Data API v3 key to enable search. It is stored only in this browser.</p>
+  <input id="ytKey" placeholder="AIza..." autocomplete="off">
+  <div class="row"><button id="btnSaveKey" class="primary">Save</button><button id="btnCloseKey">Close</button></div>
+</div></div>
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body></html>
